@@ -4,8 +4,29 @@ import { Grid, OrbitControls, ContactShadows, SoftShadows } from "@react-three/d
 import * as THREE from "three";
 import { useStore, snap } from "../store";
 import PlacedItem from "./PlacedItem";
+import ErrorBoundary from "./ErrorBoundary";
 
 const FLOOR_HALF = 20;
+
+/** True on phones / tablets / touch-first devices, where heavy shadows are costly. */
+const IS_LOW_POWER =
+  typeof window !== "undefined" &&
+  (window.matchMedia?.("(pointer: coarse)").matches ||
+    Math.min(window.innerWidth, window.innerHeight) < 700);
+
+/** Detects whether the browser can actually create a WebGL context. */
+function hasWebGL(): boolean {
+  if (typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+    );
+  } catch {
+    return false;
+  }
+}
 
 function Room() {
   return (
@@ -152,14 +173,16 @@ function SceneContents() {
       <directionalLight
         position={[12, 18, 8]}
         intensity={1.1}
-        castShadow
-        shadow-mapSize={[2048, 2048]}
+        castShadow={!IS_LOW_POWER}
+        shadow-mapSize={IS_LOW_POWER ? [1024, 1024] : [2048, 2048]}
         shadow-camera-left={-25}
         shadow-camera-right={25}
         shadow-camera-top={25}
         shadow-camera-bottom={-25}
       />
-      <SoftShadows size={28} samples={12} />
+      {/* SoftShadows swaps in a PCSS shader that some mobile GPUs reject
+          (rendering the whole scene black), so only enable it on desktop. */}
+      {!IS_LOW_POWER && <SoftShadows size={28} samples={12} />}
 
       {/* invisible plane over the floor to catch placement / deselect clicks */}
       <mesh
@@ -201,16 +224,40 @@ function SceneContents() {
   );
 }
 
+function WebGLUnavailable({ message }: { message?: string }) {
+  return (
+    <div className="canvas-fallback">
+      <div className="canvas-fallback-card">
+        <h2>3D view unavailable</h2>
+        <p>
+          This browser could not start WebGL, so the virtual room can&apos;t be drawn here.
+          {message ? ` (${message})` : ""}
+        </p>
+        <p className="canvas-fallback-hint">
+          Open <strong>http://localhost:5173</strong> in a desktop browser such as Chrome, Edge,
+          Safari, or Firefox with hardware acceleration enabled.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Scene() {
   const pendingKind = useStore((s) => s.pendingKind);
+
+  if (!hasWebGL()) return <WebGLUnavailable />;
+
   return (
-    <Canvas
-      shadows
-      dpr={[1, 2]}
-      camera={{ position: [10, 9, 12], fov: 45 }}
-      className={pendingKind ? "canvas placing" : "canvas"}
-    >
-      <SceneContents />
-    </Canvas>
+    <ErrorBoundary fallback={(error) => <WebGLUnavailable message={error.message} />}>
+      <Canvas
+        shadows={!IS_LOW_POWER}
+        dpr={[1, IS_LOW_POWER ? 1.5 : 2]}
+        camera={{ position: [10, 9, 12], fov: 45 }}
+        className={pendingKind ? "canvas placing" : "canvas"}
+        gl={{ antialias: !IS_LOW_POWER, powerPreference: "high-performance", failIfMajorPerformanceCaveat: false }}
+      >
+        <SceneContents />
+      </Canvas>
+    </ErrorBoundary>
   );
 }
