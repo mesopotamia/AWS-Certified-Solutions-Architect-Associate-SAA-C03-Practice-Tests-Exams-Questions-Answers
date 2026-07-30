@@ -118,6 +118,31 @@
             font-size: 1.05em;
         }
 
+        .skill-category.featured {
+            grid-column: 1 / -1;
+            background: var(--light-grey);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 6px;
+            padding: 16px 20px;
+        }
+
+        .stack-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            background: var(--accent-color);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
         .project-item {
             margin-bottom: 20px;
         }
@@ -134,6 +159,8 @@
             .container { box-shadow: none; border: none; max-width: 100%; padding: 30px; }
             .section-title { margin-top: 40px; }
             header { padding-top: 0; }
+            .skill-category.featured { background: none; }
+            .badge { background: none; color: var(--primary-color); border: 1px solid var(--accent-color); }
         }
     </style>
 </head>
@@ -149,18 +176,28 @@
 
     <div class="section-title">Professional Profile</div>
     <p>
-        I am a full-stack engineer with a strong frontend focus, currently working as a Forward-Deployed Engineer at Electric Mind. Over my 17-year career (12 years as an independent contractor), I’ve built enterprise-grade solutions and driven modern engineering practices for major organizations, primarily within the financial and insurance sectors. I specialize in bridging complex backend systems with highly optimized, user-centric interfaces while integrating AI-driven tools to enhance developer productivity across the SDLC
+        I am a full-stack engineer with a strong frontend focus, currently working as a Forward-Deployed Engineer at Electric Mind. Over my 17-year career (12 years as an independent contractor), I’ve built enterprise-grade solutions and driven modern engineering practices for major organizations, primarily within the financial and insurance sectors. My core full-stack toolkit is the <strong>MERN stack (MongoDB, Express, React, Node.js)</strong>, which I’ve used to ship server-side rendered eCommerce platforms, GraphQL Backend-for-Frontend services, and self-serve portals at enterprise scale. I specialize in bridging complex backend systems with highly optimized, user-centric interfaces while integrating AI-driven tools to enhance developer productivity across the SDLC
         </p>
 
     <div class="section-title">Technical Expertise</div>
     <div class="skills-grid">
+        <div class="skill-category featured">
+            <strong>MERN Stack (Core Full-Stack Specialty)</strong>
+            <div class="stack-badges">
+                <span class="badge">MongoDB</span>
+                <span class="badge">Express</span>
+                <span class="badge">React</span>
+                <span class="badge">Node.js</span>
+            </div>
+            End-to-end JavaScript/TypeScript delivery: Express and Node.js REST, GraphQL, and Backend-for-Frontend (BFF) services powering React SPAs, including Server-Side Rendering (SSR), document and relational data modelling, and monorepo tooling shared across backend and frontend modules.
+        </div>
         <div class="skill-category">
             <strong>Frontend</strong>
-            React, Angular, Ember, Tailwind, Vite, TypeScript, Vanilla JS, Storybook, SASS, WCAG 2.0/AAA, Microfrontends.
+            React, Redux, Angular, Ember, Tailwind, Vite, TypeScript, Vanilla JS, Storybook, SASS, WCAG 2.0/AAA, Microfrontends.
         </div>
         <div class="skill-category">
             <strong>Backend</strong>
-            Python, Pandas, Jupyter, FastAPI, Node, GraphQL, NestJS, SQL.
+            Node.js, Express, NestJS, GraphQL, MongoDB, SQL, Python, Pandas, Jupyter, FastAPI.
         </div>
         <div class="skill-category">
             <strong>AI Tools</strong>
@@ -251,7 +288,7 @@
         <span class="company">Intact</span>
         <ul>
             <li>Led a team of 4 developers to architect and launch a responsive web SPA allowing users to seamlessly file online insurance claims across 4 distinct Intact brands.</li>
-            <li>Designed a Backend-for-Frontend (BFF) architecture using Node.js and GraphQL.</li>
+            <li>Designed and built a Backend-for-Frontend (BFF) architecture on <strong>Node.js and Express</strong>, exposing a GraphQL layer that aggregated multiple downstream claims services for the React frontend.</li>
             <li>Developed the application leveraging React, Styled Components, Tailwind, TypeScript, HTML5, and CSS3.</li>
             <li>Contributed to comprehensive design and development documentation.</li>
         </ul>
@@ -265,9 +302,9 @@
         <span class="company">FIS</span>
         <ul>
             <li>Led a team of 6 developers in the creation of a Self-Serve Portal utilized by over 55,000 internal employees for technical troubleshooting and onboarding equipment management.</li>
-            <li>Introduced and built a GraphQL-based API utilizing Node and NestJS.</li>
-            <li>Maintained a monorepo structure to independently build backend and frontend modules while sharing common utilities.</li>
-            <li>Developed the application using Angular 2+, Node, NestJS, GraphQL, Angular Material, TachyonsCSS, and TypeScript.</li>
+            <li>Introduced and built a GraphQL-based API utilizing <strong>Node.js</strong>, Express, and NestJS.</li>
+            <li>Maintained a monorepo structure to independently build backend and frontend modules while sharing common utilities and types across the Node.js and frontend layers.</li>
+            <li>Developed the application using Angular 2+, Node.js, NestJS, GraphQL, Angular Material, TachyonsCSS, and TypeScript.</li>
         </ul>
     </div>
 
@@ -318,9 +355,9 @@
         </div>
         <span class="company">Indigo E-Commerce</span>
         <ul>
-            <li>Re-platformed the public-facing eCommerce site by building a React SPA with Server-Side Rendering (SSR) support via an Express Node application.</li>
+            <li>Re-platformed the public-facing eCommerce site by building a <strong>React</strong> SPA with Server-Side Rendering (SSR) support via an <strong>Express and Node.js</strong> application.</li>
             <li>Allowed customers to seamlessly view order history and manage billing/address details.</li>
-            <li>Leveraged tools and frameworks including React, Redux, Webpack, Gulp, Grunt, SASS, BEM, Lodash, and Jasmine.</li>
+            <li>Leveraged tools and frameworks including React, Redux, Express, Node.js, Webpack, Gulp, Grunt, SASS, BEM, Lodash, and Jasmine.</li>
         </ul>
     </div>
 
